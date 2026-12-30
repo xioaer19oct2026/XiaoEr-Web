@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Xiao Er Baby Outlet Shop</title>
+<meta name="claude:search" content="Product gallery for a baby outlet shop. Editors upload item photos with a category and date; visitors browse a category grid and sort by date. Light, rounded design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;--bg:#fffbf8;--card:#fff;--ink:#2b2126;--mute:#6b5b62;--line:#efe0df;--acc:#b4365a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#181215;--card:#241b1f;--ink:#f6ecef;--mute:#bcaab1;--line:#3b2d33;--acc:#ff8fab;--on:#2a0a14}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#181215;--card:#241b1f;--ink:#f6ecef;--mute:#bcaab1;--line:#3b2d33;--acc:#ff8fab;--on:#2a0a14}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}
+a{color:var(--acc)}[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin:16px 0}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:100%}
+button{cursor:pointer;transition:transform .2s}button:hover{transform:translateY(-2px)}
+.on,.primary{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.card div{padding:10px 12px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+small{color:var(--mute)}
+#form{display:flex;flex-wrap:wrap;gap:10px;padding:16px;align-items:center}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header strong{margin-right:auto}header a{text-decoration:none;font-weight:600}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.15;margin:32px 0 12px}h2{margin-top:48px}
+.card{box-shadow:0 4px 20px rgba(60,30,40,.07)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
+</style>
+</head>
+<body>
+<header><strong>Xiao Er Baby Outlet</strong><a href="#shop">Shop</a><a href="#age">By age</a><a href="#contact">Contact</a></header>
+<main>
+<h1>Everything for your little one, at outlet prices.</h1>
+<p>Clothes, feeding gear, strollers and toys in Phnom Penh. <a href="https://t.me/DaraMeasXiaoer">Message us on Telegram</a> to ask about price and stock.</p>
+
+<form id="form" class="card" hidden>
+<input id="file" type="file" accept="image/*" multiple required aria-label="Photos">
+<input id="name" placeholder="Item name" maxlength="80" aria-label="Item name">
+<select id="cat" aria-label="Category"></select>
+<input id="date" type="date" required aria-label="Date">
+<button class="primary" id="send">Upload</button>
+</form>
+<p id="status" role="status">Loading photos…</p>
+
+<h2 id="shop">Shop by category</h2>
+<div class="grid" id="cats"></div>
+<p><label>Sort by date <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></label></p>
+<div class="grid" id="items"></div>
+
+<h2 id="age">What does your baby need now?</h2>
+<div class="grid" id="ages"></div>
+<p id="need" class="card" style="padding:20px"></p>
+
+<h2 id="contact">Visit or message us</h2>
+<p>Phnom Penh · Open all day<br>Phone: <a href="tel:+855966665726">+855 96 666 5726</a><br>Telegram: <a href="https://t.me/DaraMeasXiaoer">@DaraMeasXiaoer</a><br>Facebook: XiaoEr</p>
+</main>
+<script>
+const CATS=['Clothing','Feeding','Diapers & wipes','Strollers & car seats','Toys & learning','Bath & care'];
+const $=id=>document.getElementById(id);
+let items=[],filter='All',db,assets;
+CATS.forEach(c=>$('cat').add(new Option(c,c)));
+const d=new Date();$('date').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function el(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
+function render(){
+  $('cats').replaceChildren(...['All',...CATS].map(c=>{
+    const n=items.filter(i=>c==='All'||i.cat===c).length;
+    const b=el('button',c+' ('+n+')');b.type='button';b.className=c===filter?'on':'';b.onclick=()=>{filter=c;render()};return b}));
+  const dir=$('sort').value==='new'?-1:1;
+  const list=items.filter(i=>filter==='All'||i.cat===filter).sort((a,b)=>dir*(a.date.localeCompare(b.date)||a.at-b.at));
+  $('items').replaceChildren(...list.map(i=>{
+    const card=el('article'),img=el('img'),box=el('div');card.className='card';
+    img.src='/_blob/'+encodeURIComponent(i.asset);img.alt=i.name||i.cat;img.loading='lazy';
+    box.append(el('strong',i.name||i.cat),el('small',i.cat+' · '+i.date));
+    if(assets){const del=el('button','Delete');del.type='button';
+      del.onclick=async()=>{
+        if(del.textContent==='Delete'){del.textContent='Tap again to delete';return}
+        try{await db.doc('items/'+i.id).delete();await assets.delete(i.asset)}catch(e){$('status').textContent='Could not delete: '+e.message}};
+      box.append(del)}
+    card.append(img,box);return card}));
+}
+$('sort').onchange=render;
+const AGES=[['0–3 months','Swaddles, bodysuits, newborn diapers, bottles, infant car seat, mittens'],['3–12 months','Teethers, play mat, high chair, first spoons, stroller, bigger diapers'],['1–3 years','First shoes, sippy cups, push toys, picture books, travel stroller, car seat'],['3–6 years','Everyday outfits, school backpack, puzzles, booster seat, learning toys']];
+function pickAge(n){$('need').textContent=AGES[n][1];$('ages').replaceChildren(...AGES.map((a,i)=>{const b=el('button',a[0]);b.type='button';b.className=i===n?'on':'';b.onclick=()=>pickAge(i);return b}))}
+pickAge(0);
+async function shrink(f){
+  try{const bm=await createImageBitmap(f),k=Math.min(1,1400/Math.max(bm.width,bm.height)),c=el('canvas');
+    c.width=bm.width*k;c.height=bm.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.85))}catch(e){return f}
+}
+$('form').onsubmit=async e=>{
+  e.preventDefault();$('send').disabled=true;
+  const files=[...$('file').files];let done=0;
+  try{for(const f of files){
+      $('status').textContent='Uploading '+(done+1)+' of '+files.length+'…';
+      const up=await assets.upload(await shrink(f));
+      await db.collection('items').doc(up.id).set({asset:up.id,name:$('name').value.trim(),cat:$('cat').value,date:$('date').value,at:Date.now()});done++}
+    $('file').value='';$('name').value='';$('status').textContent='Uploaded '+done+' photo(s).';
+  }catch(err){$('status').textContent='Uploaded '+done+' of '+files.length+'. Upload failed: '+err.message}
+  $('send').disabled=false;
+};
+render();
+(async()=>{
+  db=window.claude?await window.claude.use('db'):null;
+  if(!db){$('status').textContent='Photos are not available in this view. Sign in and open the page link.';return}
+  assets=await window.claude.use('assets');$('form').hidden=!assets;render();
+  db.collection('items').onSnapshot(s=>{
+    items=s.docs.map(x=>({...x.data(),id:x.id}));
+    $('status').textContent=items.length?'':'No photos yet.';render();
+  },e=>{$('status').textContent='Could not load photos: '+e.message});
+})();
+</script>
+</body>
+</html>
