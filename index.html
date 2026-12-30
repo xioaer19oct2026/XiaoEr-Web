@@ -2,115 +2,263 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Xiao Er Baby Outlet Shop</title>
-<meta name="claude:search" content="Product gallery for a baby outlet shop. Editors upload item photos with a category and date; visitors browse a category grid and sort by date. Light, rounded design.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xiao Er Baby Outlet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fffbf8;--card:#fff;--ink:#2b2126;--mute:#6b5b62;--line:#efe0df;--acc:#b4365a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#181215;--card:#241b1f;--ink:#f6ecef;--mute:#bcaab1;--line:#3b2d33;--acc:#ff8fab;--on:#2a0a14}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#181215;--card:#241b1f;--ink:#f6ecef;--mute:#bcaab1;--line:#3b2d33;--acc:#ff8fab;--on:#2a0a14}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:1100px;margin:auto;padding:24px}
-a{color:var(--acc)}[hidden]{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin:16px 0}
-button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:100%}
-button{cursor:pointer;transition:transform .2s}button:hover{transform:translateY(-2px)}
-.on,.primary{background:var(--acc);color:var(--on);border-color:var(--acc)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.card div{padding:10px 12px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
-small{color:var(--mute)}
-#form{display:flex;flex-wrap:wrap;gap:10px;padding:16px;align-items:center}
-html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 20px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-header strong{margin-right:auto}header a{text-decoration:none;font-weight:600}
-h1{font-size:clamp(30px,6vw,48px);line-height:1.15;margin:32px 0 12px}h2{margin-top:48px}
-.card{box-shadow:0 4px 20px rgba(60,30,40,.07)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
+body{margin:0;background:#07070D}
+a{color:#00F0FF}a:hover{color:#FCEE0A}
+h1,h2,h3{font-family:'Chakra Petch',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+@keyframes glitch{0%,92%,100%{text-shadow:3px 0 #FF2A6D,-3px 0 #00F0FF}94%{text-shadow:-6px 2px #FF2A6D,6px -2px #00F0FF;transform:translateX(2px)}96%{text-shadow:6px -1px #FF2A6D,-6px 1px #00F0FF;transform:translateX(-2px)}}
+@keyframes blink{50%{opacity:.2}}
+.glitch{animation:glitch 4s infinite}.blink{animation:blink 1.2s steps(2) infinite}
+.cut{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.grid-bg{background-image:linear-gradient(rgba(0,240,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.07) 1px,transparent 1px);background-size:48px 48px}
+.scan{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.check{accent-color:#FCEE0A;width:20px;height:20px}
+@keyframes marq{to{transform:translateX(-50%)}}.marq{display:flex;width:max-content;animation:marq 28s linear infinite}
+@keyframes float{50%{transform:translateY(-12px)}}.float{animation:float 6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 28px #FCEE0A,0 0 70px rgba(0,240,255,.45)}}.glow{animation:glow 3s ease-in-out infinite;box-shadow:0 0 12px rgba(252,238,10,.5)}
+@keyframes sweep{0%{top:0}100%{top:100%}}.sweep{position:absolute;left:3px;right:3px;height:3px;background:#00F0FF;box-shadow:0 0 14px #00F0FF;animation:sweep 3.5s linear infinite;pointer-events:none}
+@keyframes drift{to{background-position:48px 48px,48px 48px}}.grid-bg{animation:drift 6s linear infinite}
+.lift{transition:transform .25s,border-color .25s,box-shadow .25s}.lift:hover{transform:translateY(-6px);border-color:#FCEE0A!important;box-shadow:0 10px 30px rgba(252,238,10,.18)}
+.pop{transition:transform .3s,box-shadow .3s,border-color .3s}.pop:hover{transform:scale(1.04);border-color:#00F0FF!important;box-shadow:0 0 24px rgba(0,240,255,.5)}
+.btn{transition:filter .2s,transform .2s}.btn:hover{filter:drop-shadow(0 0 10px #FCEE0A);transform:translateY(-2px)}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}}.fade{animation:fadeup .5s ease both}
+@supports (animation-timeline:view()){.reveal{animation:fadeup linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@media (prefers-reduced-motion:reduce){.glitch,.blink,.marq,.float,.glow,.sweep,.grid-bg,.reveal,.fade{animation:none}.lift:hover,.pop:hover,.btn:hover{transform:none}}
 </style>
+<style>html{scroll-behavior:smooth}.agebtn{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:16px;padding:14px 22px;cursor:pointer;letter-spacing:.04em;border:2px solid #FCEE0A;background:transparent;color:#FCEE0A}.agebtn.on{background:#FCEE0A;color:#07070D}</style>
 </head>
 <body>
-<header><strong>Xiao Er Baby Outlet</strong><a href="#shop">Shop</a><a href="#age">By age</a><a href="#contact">Contact</a></header>
-<main>
-<h1>Everything for your little one, at outlet prices.</h1>
-<p>Clothes, feeding gear, strollers and toys in Phnom Penh. <a href="https://t.me/DaraMeasXiaoer">Message us on Telegram</a> to ask about price and stock.</p>
+<div class="scan" style="font-family: Inter, system-ui, sans-serif; color: #E6E6F0; background-color: #07070D; min-height: 100vh">
 
-<form id="form" class="card" hidden>
-<input id="file" type="file" accept="image/*" multiple required aria-label="Photos">
-<input id="name" placeholder="Item name" maxlength="80" aria-label="Item name">
-<select id="cat" aria-label="Category"></select>
-<input id="date" type="date" required aria-label="Date">
-<button class="primary" id="send">Upload</button>
-</form>
-<p id="status" role="status">Loading photos…</p>
+<div style="background: #FCEE0A; color: #07070D; padding: 9px 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: .04em; overflow: hidden; white-space: nowrap"><div class="marq"><span style="padding-right: 48px">// OUTLET PRICES ON AUTHENTIC BABY BRANDS // FREE DELIVERY IN PHNOM PENH OVER [AMOUNT] // NEW STOCK EVERY WEEK // MEET XIAO ER</span><span style="padding-right: 48px">// OUTLET PRICES ON AUTHENTIC BABY BRANDS // FREE DELIVERY IN PHNOM PENH OVER [AMOUNT] // NEW STOCK EVERY WEEK // MEET XIAO ER</span><span style="padding-right: 48px">// OUTLET PRICES ON AUTHENTIC BABY BRANDS // FREE DELIVERY IN PHNOM PENH OVER [AMOUNT] // NEW STOCK EVERY WEEK // MEET XIAO ER</span><span style="padding-right: 48px">// OUTLET PRICES ON AUTHENTIC BABY BRANDS // FREE DELIVERY IN PHNOM PENH OVER [AMOUNT] // NEW STOCK EVERY WEEK // MEET XIAO ER</span></div></div>
 
-<h2 id="shop">Shop by category</h2>
-<div class="grid" id="cats"></div>
-<p><label>Sort by date <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></label></p>
-<div class="grid" id="items"></div>
+<header style="border-bottom: 1px solid #1E2A3A; background: rgba(7,7,13,0.92)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #E6E6F0">
+<img src="images/logo.jpg" alt="Xiao Er logo" class="cut" style="width: 54px; height: 54px; object-fit: cover; border: 2px solid #FCEE0A">
+<span style="display: flex; flex-direction: column"><span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .08em; color: #FCEE0A">XIAO ER</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #00F0FF">BABY OUTLET // PHNOM PENH</span></span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 22px; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .06em">
+<a href="#meet" style="text-decoration: none">Meet Xiao Er</a>
+<a href="#categories" style="text-decoration: none">Shop</a>
+<a href="#deals" style="text-decoration: none">Deals</a>
+<a href="#finder" style="text-decoration: none">Gear finder</a>
+<a href="#visit" style="text-decoration: none">Connect</a>
+</nav>
+<a href="https://t.me/DaraMeasXiaoer" class="cut btn" style="background: #FCEE0A; color: #07070D; text-decoration: none; font-family: 'Chakra Petch', sans-serif; font-weight: 700; padding: 13px 24px; font-size: 15px; letter-spacing: .06em">MESSAGE US &gt;</a>
+</div>
+</header>
 
-<h2 id="age">What does your baby need now?</h2>
-<div class="grid" id="ages"></div>
-<p id="need" class="card" style="padding:20px"></p>
+<section id="top" class="grid-bg" style="padding: 72px 24px 88px; border-bottom: 1px solid #1E2A3A">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div class="fade" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #00F0FF; border: 1px solid #00F0FF; padding: 6px 12px"><span class="blink" style="color: #FCEE0A">■</span> SYSTEM ONLINE // UP TO [XX]% OFF // NEW STOCK WEEKLY</span>
+<h1 class="glitch" style="margin: 0; font-size: 68px; line-height: 1; font-weight: 700; color: #FFFFFF">Everything for your little one. <span style="color: #FCEE0A">Outlet prices.</span></h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.65; color: #A9AEC4; max-width: 580px">Genuine clothes, feeding gear, strollers and toys from the brands parents trust — overstock and last-season items, checked by our team and priced well below retail.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#deals" class="cut btn" style="background: #FCEE0A; color: #07070D; text-decoration: none; font-family: 'Chakra Petch', sans-serif; font-weight: 700; padding: 16px 30px; font-size: 16px; letter-spacing: .06em">SEE THIS WEEK'S DEALS</a>
+<a href="#finder" class="cut btn" style="background: transparent; color: #00F0FF; border: 2px solid #00F0FF; text-decoration: none; font-family: 'Chakra Petch', sans-serif; font-weight: 700; padding: 14px 28px; font-size: 16px; letter-spacing: .06em">FIND GEAR BY AGE</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 580px; font-family: 'JetBrains Mono', monospace">
+<div style="border-left: 2px solid #FCEE0A; padding: 4px 12px"><div style="font-size: 22px; font-weight: 700; color: #FFFFFF">100%</div><div style="font-size: 12px; color: #A9AEC4">AUTHENTIC BRANDS</div></div>
+<div style="border-left: 2px solid #00F0FF; padding: 4px 12px"><div style="font-size: 22px; font-weight: 700; color: #FFFFFF">QC</div><div style="font-size: 12px; color: #A9AEC4">EVERY ITEM CHECKED</div></div>
+<div style="border-left: 2px solid #FF2A6D; padding: 4px 12px"><div style="font-size: 22px; font-weight: 700; color: #FFFFFF">FREE</div><div style="font-size: 12px; color: #A9AEC4">GIFT WRAPPING</div></div>
+</div>
+</div>
+<div class="float" style="flex: 1 1 400px; min-width: 0; position: relative; padding: 14px">
+<div class="cut glow" style="background: #FCEE0A; padding: 3px; position: relative">
+<div class="sweep" aria-hidden="true"></div>
+<img src="images/hero.jpg" alt="Baby Xiao Er smiling while asleep next to a teddy bear" class="cut" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+</div>
+<div style="position: absolute; top: 0; left: 0; background: #07070D; border: 1px solid #00F0FF; color: #00F0FF; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 6px 10px">ID: XIAO_ER // STATUS: SLEEPING</div>
+<div style="position: absolute; bottom: 0; right: 0; background: #FF2A6D; color: #07070D; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; padding: 6px 10px">CUTENESS LEVEL: MAX</div>
+</div>
+</div>
+</section>
 
-<h2 id="contact">Visit or message us</h2>
-<p>Phnom Penh · Open all day<br>Phone: <a href="tel:+855966665726">+855 96 666 5726</a><br>Telegram: <a href="https://t.me/DaraMeasXiaoer">@DaraMeasXiaoer</a><br>Facebook: XiaoEr</p>
-</main>
+<section id="meet" style="padding: 80px 24px; border-bottom: 1px solid #1E2A3A">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="reveal" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #FF2A6D">// 01 — THE LITTLE ONE BEHIND THE NAME</span>
+<h2 style="margin: 0; font-size: 52px; color: #FFFFFF">Meet <span style="color: #FCEE0A">Xiao Er</span></h2>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A9AEC4; max-width: 480px">Our shop is named after our baby. Everything on our shelves is something we would choose for Xiao Er — soft, safe and made to be loved.</p>
+</div>
+<div class="cut reveal glow" style="background: #00F0FF; padding: 3px"><img src="images/wide.jpg" alt="Scrapbook collage of three photos of Xiao Er with a teddy bear" class="cut" style="width: 100%; display: block"></div>
+<div style="columns: 4 230px; column-gap: 16px">
+<img src="images/g1.jpg" alt="Xiao Er in a bunny and rose frame" style="width: 100%; display: block; margin: 0 0 16px; border: 1px solid #2A3A50; break-inside: avoid" class="pop reveal">
+<img src="images/g6.jpg" alt="Xiao Er awake with a teddy and bunny" style="width: 100%; display: block; margin: 0 0 16px; border: 1px solid #2A3A50; break-inside: avoid" class="pop reveal">
+<img src="images/g4.jpg" alt="Xiao Er in a plush teddy frame" style="width: 100%; display: block; margin: 0 0 16px; border: 1px solid #2A3A50; break-inside: avoid" class="pop reveal">
+<img src="images/g8.jpg" alt="Xiao Er on a blue blanket with a teddy and duck" style="width: 100%; display: block; margin: 0 0 16px; border: 1px solid #2A3A50; break-inside: avoid" class="pop reveal">
+<img src="images/g2.jpg" alt="Xiao Er sleeping in a bunny nursery frame" style="width: 100%; display: block; margin: 0 0 16px; border: 1px solid #2A3A50; break-inside: avoid" class="pop reveal">
+<img src="images/g7.jpg" alt="Xiao Er yawning next to a teddy bear" style="width: 100%; display: block; margin: 0 0 16px; border: 1px solid #2A3A50; break-inside: avoid" class="pop reveal">
+<img src="images/g5.jpg" alt="Xiao Er sleeping under a pink blanket" style="width: 100%; display: block; margin: 0 0 16px; border: 1px solid #2A3A50; break-inside: avoid" class="pop reveal">
+<img src="images/g9.jpg" alt="Xiao Er in a blue outfit with a teddy and duck" style="width: 100%; display: block; margin: 0 0 16px; border: 1px solid #2A3A50; break-inside: avoid" class="pop reveal">
+<img src="images/g3.jpg" alt="Xiao Er in a pastel frame with balloons and teddy bears" style="width: 100%; display: block; margin: 0 0 16px; border: 1px solid #2A3A50; break-inside: avoid" class="pop reveal">
+<img src="images/g10.jpg" alt="Xiao Er looking up from a pink blanket" style="width: 100%; display: block; margin: 0 0 16px; border: 1px solid #2A3A50; break-inside: avoid" class="pop reveal">
+</div>
+</div>
+</section>
+
+<section id="categories" class="grid-bg" style="padding: 80px 24px; border-bottom: 1px solid #1E2A3A">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="reveal" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #FF2A6D">// 02 — SIX AISLES</span>
+<h2 style="margin: 0; font-size: 52px; color: #FFFFFF">Shop by category</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+<a href="#deals" class="cut lift reveal" style="text-decoration: none; background: #0F1420; border: 1px solid #2A3A50; padding: 26px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FCEE0A">CAT_01</span><h3 style="margin: 0; font-size: 24px; color: #FFFFFF">Clothing</h3><span style="font-size: 15px; line-height: 1.55; color: #A9AEC4">Bodysuits, sleepwear, swaddles, hats and socks — newborn to 6 years.</span></a>
+<a href="#deals" class="cut lift reveal" style="text-decoration: none; background: #0F1420; border: 1px solid #2A3A50; padding: 26px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #00F0FF">CAT_02</span><h3 style="margin: 0; font-size: 24px; color: #FFFFFF">Feeding</h3><span style="font-size: 15px; line-height: 1.55; color: #A9AEC4">Bottles, breast pumps, sterilisers, bibs, high chairs and first spoons.</span></a>
+<a href="#deals" class="cut lift reveal" style="text-decoration: none; background: #0F1420; border: 1px solid #2A3A50; padding: 26px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FF2A6D">CAT_03</span><h3 style="margin: 0; font-size: 24px; color: #FFFFFF">Diapers &amp; wipes</h3><span style="font-size: 15px; line-height: 1.55; color: #A9AEC4">Bulk packs of trusted brands, changing mats and diaper bags.</span></a>
+<a href="#deals" class="cut lift reveal" style="text-decoration: none; background: #0F1420; border: 1px solid #2A3A50; padding: 26px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FCEE0A">CAT_04</span><h3 style="margin: 0; font-size: 24px; color: #FFFFFF">Strollers &amp; car seats</h3><span style="font-size: 15px; line-height: 1.55; color: #A9AEC4">Prams, travel systems, baby carriers and safety-certified car seats.</span></a>
+<a href="#deals" class="cut lift reveal" style="text-decoration: none; background: #0F1420; border: 1px solid #2A3A50; padding: 26px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #00F0FF">CAT_05</span><h3 style="margin: 0; font-size: 24px; color: #FFFFFF">Toys &amp; learning</h3><span style="font-size: 15px; line-height: 1.55; color: #A9AEC4">Rattles, play mats, books, stacking and sensory toys by age.</span></a>
+<a href="#deals" class="cut lift reveal" style="text-decoration: none; background: #0F1420; border: 1px solid #2A3A50; padding: 26px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FF2A6D">CAT_06</span><h3 style="margin: 0; font-size: 24px; color: #FFFFFF">Bath &amp; care</h3><span style="font-size: 15px; line-height: 1.55; color: #A9AEC4">Baby baths, gentle wash, lotions, nail kits and thermometers.</span></a>
+</div>
+</div>
+</section>
+
+<section id="deals" style="padding: 80px 24px; border-bottom: 1px solid #1E2A3A">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="reveal" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #FF2A6D">// 03 — LIMITED STOCK</span>
+<h2 style="margin: 0; font-size: 52px; color: #FFFFFF">This week's <span style="color: #FCEE0A">outlet deals</span></h2>
+</div>
+<a href="https://t.me/DaraMeasXiaoer" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px">ASK ABOUT STOCK &gt;&gt;</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px">
+<article class="cut lift reveal" style="background: #0F1420; border: 1px solid #2A3A50; display: flex; flex-direction: column">
+<div style="width: 100%; aspect-ratio: 4 / 3; background: #141B2B; display: flex; align-items: center; justify-content: center; color: #00F0FF; font-family: 'JetBrains Mono', monospace; font-size: 13px">PRODUCT PHOTO</div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; background: #FF2A6D; color: #07070D; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; padding: 3px 8px">-[XX]%</span><h3 style="margin: 0; font-size: 19px; color: #FFFFFF">[Product name] stroller</h3><div style="display: flex; gap: 10px; align-items: baseline; font-family: 'JetBrains Mono', monospace"><strong style="font-size: 21px; color: #FCEE0A">[PRICE]</strong><s style="color: #8A90A8; font-size: 14px">[RETAIL PRICE]</s></div></div>
+</article>
+<article class="cut lift reveal" style="background: #0F1420; border: 1px solid #2A3A50; display: flex; flex-direction: column">
+<div style="width: 100%; aspect-ratio: 4 / 3; background: #141B2B; display: flex; align-items: center; justify-content: center; color: #00F0FF; font-family: 'JetBrains Mono', monospace; font-size: 13px">PRODUCT PHOTO</div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; background: #FF2A6D; color: #07070D; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; padding: 3px 8px">-[XX]%</span><h3 style="margin: 0; font-size: 19px; color: #FFFFFF">[Product name] bottle set</h3><div style="display: flex; gap: 10px; align-items: baseline; font-family: 'JetBrains Mono', monospace"><strong style="font-size: 21px; color: #FCEE0A">[PRICE]</strong><s style="color: #8A90A8; font-size: 14px">[RETAIL PRICE]</s></div></div>
+</article>
+<article class="cut lift reveal" style="background: #0F1420; border: 1px solid #2A3A50; display: flex; flex-direction: column">
+<div style="width: 100%; aspect-ratio: 4 / 3; background: #141B2B; display: flex; align-items: center; justify-content: center; color: #00F0FF; font-family: 'JetBrains Mono', monospace; font-size: 13px">PRODUCT PHOTO</div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; background: #FF2A6D; color: #07070D; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; padding: 3px 8px">-[XX]%</span><h3 style="margin: 0; font-size: 19px; color: #FFFFFF">[Product name] diaper bulk pack</h3><div style="display: flex; gap: 10px; align-items: baseline; font-family: 'JetBrains Mono', monospace"><strong style="font-size: 21px; color: #FCEE0A">[PRICE]</strong><s style="color: #8A90A8; font-size: 14px">[RETAIL PRICE]</s></div></div>
+</article>
+<article class="cut lift reveal" style="background: #0F1420; border: 1px solid #2A3A50; display: flex; flex-direction: column">
+<div style="width: 100%; aspect-ratio: 4 / 3; background: #141B2B; display: flex; align-items: center; justify-content: center; color: #00F0FF; font-family: 'JetBrains Mono', monospace; font-size: 13px">PRODUCT PHOTO</div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; background: #FF2A6D; color: #07070D; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; padding: 3px 8px">-[XX]%</span><h3 style="margin: 0; font-size: 19px; color: #FFFFFF">[Product name] activity play mat</h3><div style="display: flex; gap: 10px; align-items: baseline; font-family: 'JetBrains Mono', monospace"><strong style="font-size: 21px; color: #FCEE0A">[PRICE]</strong><s style="color: #8A90A8; font-size: 14px">[RETAIL PRICE]</s></div></div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="finder" class="grid-bg" style="padding: 80px 24px; border-bottom: 1px solid #1E2A3A">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="reveal" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #FF2A6D">// 04 — SMART GEAR FINDER</span>
+<h2 style="margin: 0; font-size: 52px; color: #FFFFFF">What does your baby <span style="color: #00F0FF">need now?</span></h2>
+<p style="margin: 0; font-size: 17px; color: #A9AEC4">Select an age to load the essentials.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div id="ageBtns" style="display: contents"></div>
+</div>
+<div class="cut" style="background: #0B0F18; border: 1px solid #00F0FF; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #00F0FF">&gt; LOADING PROFILE: <span id="curLabel"></span> <span class="blink">_</span></div>
+<p id="curIntro" style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6E6F0"></p>
+<div id="curItems" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px"></div>
+<a href="https://t.me/DaraMeasXiaoer" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px">ASK US WHAT'S IN STOCK FOR THIS AGE &gt;&gt;</a>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 24px; border-bottom: 1px solid #1E2A3A">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span class="reveal" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #FF2A6D">// 05 — HOW IT WORKS</span>
+<h2 style="margin: 0; font-size: 44px; color: #FFFFFF">Why are outlet prices so low?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A9AEC4">Our stock comes from places that full-price stores can't sell from:</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div class="cut lift reveal" style="background: #0F1420; border: 1px solid #2A3A50; padding: 22px"><h3 style="margin: 0 0 6px; font-size: 20px; color: #FCEE0A">Overstock</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9AEC4">Brand-new items that retailers ordered too many of.</p></div>
+<div class="cut lift reveal" style="background: #0F1420; border: 1px solid #2A3A50; padding: 22px"><h3 style="margin: 0 0 6px; font-size: 20px; color: #00F0FF">Last season</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9AEC4">Same quality, previous colours or designs.</p></div>
+<div class="cut lift reveal" style="background: #0F1420; border: 1px solid #2A3A50; padding: 22px"><h3 style="margin: 0 0 6px; font-size: 20px; color: #FF2A6D">Box damage</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9AEC4">Packaging dented in transport; the product inside is perfect.</p></div>
+<div class="cut lift reveal" style="background: #0F1420; border: 1px solid #2A3A50; padding: 22px"><h3 style="margin: 0 0 6px; font-size: 20px; color: #FFFFFF">Checked by us</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9AEC4">We inspect every item and never sell expired food, formula or used car seats.</p></div>
+</div>
+</div>
+</section>
+
+<section id="checklist" class="grid-bg" style="padding: 80px 24px; border-bottom: 1px solid #1E2A3A">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span class="reveal" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #FF2A6D">// 06 — MISSION PREP</span>
+<h2 style="margin: 0; font-size: 44px; color: #FFFFFF">New-parent checklist</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A9AEC4">Expecting? Tick off what you already have, then bring the rest of the list to us — we'll help you find each item within your budget.</p>
+<a href="https://t.me/DaraMeasXiaoer" class="cut" style="align-self: flex-start; background: #FCEE0A; color: #07070D; text-decoration: none; font-family: 'Chakra Petch', sans-serif; font-weight: 700; padding: 14px 26px; font-size: 15px; letter-spacing: .06em">GET HELP WITH MY LIST</a>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 24px; font-size: 16px">
+<label class="reveal" style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #1E2A3A; cursor: pointer"><input type="checkbox" class="check"> 6–8 newborn bodysuits</label>
+<label class="reveal" style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #1E2A3A; cursor: pointer"><input type="checkbox" class="check"> Swaddles and a sleep sack</label>
+<label class="reveal" style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #1E2A3A; cursor: pointer"><input type="checkbox" class="check"> Newborn diapers and wipes</label>
+<label class="reveal" style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #1E2A3A; cursor: pointer"><input type="checkbox" class="check"> Bottles and a steriliser</label>
+<label class="reveal" style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #1E2A3A; cursor: pointer"><input type="checkbox" class="check"> Burp cloths and bibs</label>
+<label class="reveal" style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #1E2A3A; cursor: pointer"><input type="checkbox" class="check"> Baby bath and gentle wash</label>
+<label class="reveal" style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #1E2A3A; cursor: pointer"><input type="checkbox" class="check"> Infant car seat</label>
+<label class="reveal" style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #1E2A3A; cursor: pointer"><input type="checkbox" class="check"> Stroller or baby carrier</label>
+<label class="reveal" style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #1E2A3A; cursor: pointer"><input type="checkbox" class="check"> Diaper bag</label>
+<label class="reveal" style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #1E2A3A; cursor: pointer"><input type="checkbox" class="check"> Digital thermometer</label>
+<label class="reveal" style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #1E2A3A; cursor: pointer"><input type="checkbox" class="check"> Nail clippers and soft brush</label>
+<label class="reveal" style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #1E2A3A; cursor: pointer"><input type="checkbox" class="check"> Crib sheets and mattress protector</label>
+</div>
+</div>
+</section>
+
+<section id="visit" style="padding: 80px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span class="reveal" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #FF2A6D">// 07 — CONNECT</span>
+<h2 style="margin: 0; font-size: 52px; color: #FFFFFF">Visit or <span style="color: #FCEE0A">message us</span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A9AEC4">Come and see the deals in person, or send us a photo of what you're looking for and we'll check stock for you.</p>
+<div class="cut" style="background: #0B0F18; border: 1px solid #2A3A50; padding: 22px; display: flex; flex-direction: column; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.5">
+<span><span style="color: #00F0FF">LOCATION ::</span> Phnom Penh</span>
+<span><span style="color: #00F0FF">OPEN ::</span> All day</span>
+<span><span style="color: #00F0FF">PHONE ::</span> <a href="tel:+855966665726">+855 96 666 5726</a></span>
+<span><span style="color: #00F0FF">TELEGRAM ::</span> <a href="https://t.me/DaraMeasXiaoer">@DaraMeasXiaoer</a></span>
+<span><span style="color: #00F0FF">FACEBOOK ::</span> XiaoEr</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://t.me/DaraMeasXiaoer" class="cut btn" style="background: #FCEE0A; color: #07070D; text-decoration: none; font-family: 'Chakra Petch', sans-serif; font-weight: 700; padding: 15px 26px; font-size: 15px; letter-spacing: .06em">CHAT ON TELEGRAM</a>
+<a href="tel:+855966665726" class="cut btn" style="border: 2px solid #00F0FF; color: #00F0FF; text-decoration: none; font-family: 'Chakra Petch', sans-serif; font-weight: 700; padding: 13px 24px; font-size: 15px; letter-spacing: .06em">CALL THE STORE</a>
+</div>
+</div>
+<div class="cut" style="flex: 1 1 420px; min-width: 0; min-height: 340px; background: #0F1420; border: 1px solid #2A3A50; display: flex; align-items: center; justify-content: center; color: #00F0FF; font-family: 'JetBrains Mono', monospace; font-size: 14px">STORE PHOTO OR MAP</div>
+</div>
+</section>
+
+<footer style="border-top: 2px solid #FCEE0A; padding: 36px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A9AEC4">
+<div style="display: flex; align-items: center; gap: 12px"><img src="images/logo.jpg" alt="" class="cut" style="width: 42px; height: 42px; object-fit: cover"><span style="font-family: 'Chakra Petch', sans-serif; font-size: 18px; font-weight: 700; color: #FCEE0A; letter-spacing: .08em">XIAO ER BABY OUTLET</span></div>
+<span>© 2026 XIAO ER BABY OUTLET // AUTHENTIC BRANDS, OUTLET PRICES</span>
+</div>
+</footer>
+
+</div>
 <script>
-const CATS=['Clothing','Feeding','Diapers & wipes','Strollers & car seats','Toys & learning','Bath & care'];
-const $=id=>document.getElementById(id);
-let items=[],filter='All',db,assets;
-CATS.forEach(c=>$('cat').add(new Option(c,c)));
-const d=new Date();$('date').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-function el(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
+const data=[
+      { label: 'NEWBORN // 0–3M', intro: 'The first weeks are about sleep, feeding and keeping warm. Start with soft basics and a safe ride home.', items: ['Swaddles and sleep sacks', 'Soft cotton bodysuits', 'Newborn diapers and wipes', 'Bottles and a steriliser', 'Infant car seat', 'Mittens and socks'] },
+      { label: 'BABY // 3–12M', intro: 'Baby starts rolling, sitting and tasting. Add gear for play, first foods and daily walks.', items: ['Teethers', 'Activity play mat', 'High chair', 'First spoons and bowls', 'Everyday stroller', 'Bigger diapers'] },
+      { label: 'TODDLER // 1–3Y', intro: 'First steps and big curiosity. Look for gear that keeps up and is easy to carry.', items: ['First walking shoes', 'Sippy cups', 'Push and ride-on toys', 'Picture books', 'Lightweight travel stroller', 'Convertible car seat'] },
+      { label: 'LITTLE KID // 3–6Y', intro: 'Ready for school and new adventures. Durable clothes and learning play matter most.', items: ['Everyday outfits', 'School backpack', 'Puzzles and building toys', 'Booster seat', 'Learning toys', 'Bath and care kit'] }
+    ];
+let cur=0;
 function render(){
-  $('cats').replaceChildren(...['All',...CATS].map(c=>{
-    const n=items.filter(i=>c==='All'||i.cat===c).length;
-    const b=el('button',c+' ('+n+')');b.type='button';b.className=c===filter?'on':'';b.onclick=()=>{filter=c;render()};return b}));
-  const dir=$('sort').value==='new'?-1:1;
-  const list=items.filter(i=>filter==='All'||i.cat===filter).sort((a,b)=>dir*(a.date.localeCompare(b.date)||a.at-b.at));
-  $('items').replaceChildren(...list.map(i=>{
-    const card=el('article'),img=el('img'),box=el('div');card.className='card';
-    img.src='/_blob/'+encodeURIComponent(i.asset);img.alt=i.name||i.cat;img.loading='lazy';
-    box.append(el('strong',i.name||i.cat),el('small',i.cat+' · '+i.date));
-    if(assets){const del=el('button','Delete');del.type='button';
-      del.onclick=async()=>{
-        if(del.textContent==='Delete'){del.textContent='Tap again to delete';return}
-        try{await db.doc('items/'+i.id).delete();await assets.delete(i.asset)}catch(e){$('status').textContent='Could not delete: '+e.message}};
-      box.append(del)}
-    card.append(img,box);return card}));
+ const b=document.getElementById('ageBtns');b.innerHTML='';
+ data.forEach((d,i)=>{const x=document.createElement('button');x.type='button';x.className='cut btn agebtn'+(i===cur?' on':'');x.textContent=d.label;x.onclick=()=>{cur=i;render()};b.appendChild(x)});
+ document.getElementById('curLabel').textContent=data[cur].label;
+ document.getElementById('curIntro').textContent=data[cur].intro;
+ const g=document.getElementById('curItems');g.innerHTML='';
+ data[cur].items.forEach(t=>{const e=document.createElement('div');e.className='fade lift';e.style.cssText='border-left:2px solid #FCEE0A;background:#111827;padding:12px 14px;font-size:15px;color:#E6E6F0';e.textContent=t;g.appendChild(e)});
 }
-$('sort').onchange=render;
-const AGES=[['0–3 months','Swaddles, bodysuits, newborn diapers, bottles, infant car seat, mittens'],['3–12 months','Teethers, play mat, high chair, first spoons, stroller, bigger diapers'],['1–3 years','First shoes, sippy cups, push toys, picture books, travel stroller, car seat'],['3–6 years','Everyday outfits, school backpack, puzzles, booster seat, learning toys']];
-function pickAge(n){$('need').textContent=AGES[n][1];$('ages').replaceChildren(...AGES.map((a,i)=>{const b=el('button',a[0]);b.type='button';b.className=i===n?'on':'';b.onclick=()=>pickAge(i);return b}))}
-pickAge(0);
-async function shrink(f){
-  try{const bm=await createImageBitmap(f),k=Math.min(1,1400/Math.max(bm.width,bm.height)),c=el('canvas');
-    c.width=bm.width*k;c.height=bm.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
-    return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.85))}catch(e){return f}
-}
-$('form').onsubmit=async e=>{
-  e.preventDefault();$('send').disabled=true;
-  const files=[...$('file').files];let done=0;
-  try{for(const f of files){
-      $('status').textContent='Uploading '+(done+1)+' of '+files.length+'…';
-      const up=await assets.upload(await shrink(f));
-      await db.collection('items').doc(up.id).set({asset:up.id,name:$('name').value.trim(),cat:$('cat').value,date:$('date').value,at:Date.now()});done++}
-    $('file').value='';$('name').value='';$('status').textContent='Uploaded '+done+' photo(s).';
-  }catch(err){$('status').textContent='Uploaded '+done+' of '+files.length+'. Upload failed: '+err.message}
-  $('send').disabled=false;
-};
 render();
-(async()=>{
-  db=window.claude?await window.claude.use('db'):null;
-  if(!db){$('status').textContent='Photos are not available in this view. Sign in and open the page link.';return}
-  assets=await window.claude.use('assets');$('form').hidden=!assets;render();
-  db.collection('items').onSnapshot(s=>{
-    items=s.docs.map(x=>({...x.data(),id:x.id}));
-    $('status').textContent=items.length?'':'No photos yet.';render();
-  },e=>{$('status').textContent='Could not load photos: '+e.message});
-})();
 </script>
 </body>
 </html>
